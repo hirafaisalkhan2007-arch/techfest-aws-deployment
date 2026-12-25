@@ -7,12 +7,30 @@
 Infrastructure as Code using **Terraform** and **Ansible**.
 
 ## Architecture
-- VPC `10.0.0.0/16` with 2 public subnets (`10.0.1.0/24`, `10.0.2.0/24`) in different AZs (`us-east-1a`, `us-east-1b`)
-- Internet Gateway + Route Table (`0.0.0.0/0 → IGW`)
-- Security Group: SSH (22) from my IP (`154.192.13.134/32`) only; HTTP (80) from anywhere
-- 2 Ubuntu 22.04 EC2 instances (`t2.micro`) behind an AWS Application Load Balancer
-- Remote Terraform state stored in S3 bucket `techfest-tfstate-007` (encrypted + versioned)
-- Ansible installs Nginx and deploys the Tech Fest page using `template` module so each server shows its own `inventory_hostname` and `ansible_hostname`
+Internet
+│
+▼
+┌────────────────────────────────────┐
+│ AWS Application Load Balancer │
+│ techfest-web-alb │
+└────────────────┬───────────────────┘
+│
+┌─────────────┴─────────────┐
+▼ ▼
+┌─────────────────┐ ┌─────────────────┐
+│ EC2: web1 │ │ EC2: web2 │
+│ Ubuntu 22.04 │ │ Ubuntu 22.04 │
+│ Nginx + HTML │ │ Nginx + HTML │
+│ Subnet 10.0.1.0 │ │ Subnet 10.0.2.0 │
+└─────────────────┘ └─────────────────┘
+│ │
+└─────────────┬─────────────┘
+▼
+VPC: 10.0.0.0/16
+├── Public Subnet 1 (us-east-1a)
+├── Public Subnet 2 (us-east-1b)
+├── Internet Gateway
+└── Route Table: 0.0.0.0/0 → IGW
 
 ## Open-Ended Decisions
 
