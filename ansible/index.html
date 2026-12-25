@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tech Fest 2026 - Fatima Jinnah Women University</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+        h1 { font-size: 3em; margin-bottom: 0.2em; }
+        h2 { font-weight: normal; color: #ffd700; }
+        .card {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 30px 50px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+        .host { font-size: 1.4em; margin-top: 20px; }
+        .host span { color: #00ffcc; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Tech Fest 2026</h1>
+    <h2>Fatima Jinnah Women University, Rawalpindi</h2>
+    <div class="card">
+        <p>Department of Software Engineering</p>
+        <p>Cloud Computing Lab - Automated AWS Deployment</p>
+        <div class="host">
+            Served by server: <span>{{ inventory_hostname }}</span>
+        </div>
+        <div class="host">
+            Actual hostname: <span>{{ ansible_hostname }}</span>
+        </div>
+    </div>
+</body>
+</html>
