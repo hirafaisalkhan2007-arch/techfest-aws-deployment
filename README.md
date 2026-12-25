@@ -5,11 +5,9 @@
 **Reg No:** 007  
 
 Infrastructure as Code using **Terraform** and **Ansible**.
-
-## Architecture
 ## Architecture
 
-``
+```text
                      Internet
                         |
                         v
@@ -36,6 +34,7 @@ Infrastructure as Code using **Terraform** and **Ansible**.
               +-- Public Subnet 2 (us-east-1b)
               +-- Internet Gateway
               +-- Route Table: 0.0.0.0/0 -> IGW
+```
 
 ## Open-Ended Decisions
 
